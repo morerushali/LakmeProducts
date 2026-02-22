@@ -3,7 +3,7 @@ import pickle
 from sklearn.linear_model import LinearRegression
 
 # Load Excel Data
-data = pd.read_excel("C:/Users/rushu/OneDrive/Desktop/PRICE RECOMMENDATION SYSTEM PART 2/LakmePriceOptima/Lakmepart2.xlsx")
+data = pd.read_excel("Lakmepart2.xlsx")
 
 # Features (Input)
 X = data[["MRP", "Discount", "GST"]]
