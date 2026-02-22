@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lakmé AI Price Result</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#ff758c,#ff7eb3,#ff9a9e,#fad0c4);
+background-size:400% 400%;
+animation:gradientMove 10s ease infinite;
+overflow:hidden;
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Floating bubbles */
+.bubble{
+position:absolute;
+border-radius:50%;
+background:rgba(255,255,255,0.15);
+animation:float 8s infinite ease-in-out;
+}
+
+.bubble:nth-child(1){
+width:180px;height:180px;
+top:10%;left:15%;
+}
+
+.bubble:nth-child(2){
+width:120px;height:120px;
+bottom:10%;right:20%;
+animation-delay:2s;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-30px);}
+}
+
+/* Result Card */
+.container{
+position:relative;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(25px);
+padding:60px;
+width:500px;
+border-radius:30px;
+box-shadow:0 30px 70px rgba(0,0,0,0.4);
+color:white;
+text-align:center;
+animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(40px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+h2{
+margin-bottom:20px;
+font-weight:700;
+letter-spacing:1px;
+}
+
+.details{
+margin:15px 0;
+font-size:15px;
+opacity:0.95;
+}
+
+.price{
+font-size:48px;
+font-weight:700;
+margin:25px 0;
+color:#ffffff;
+animation:pricePop 1s ease;
+text-shadow:0 0 20px rgba(255,255,255,0.8);
+}
+
+@keyframes pricePop{
+0%{transform:scale(0.5);opacity:0;}
+100%{transform:scale(1);opacity:1;}
+}
+
+/* Button */
+.btn{
+display:inline-block;
+margin-top:20px;
+padding:14px 35px;
+border-radius:30px;
+background:linear-gradient(45deg,#ffffff,#ffe0ec);
+color:#ff4e8a;
+text-decoration:none;
+font-weight:600;
+transition:.4s;
+}
+
+.btn:hover{
+background:linear-gradient(45deg,#ff4e8a,#ff758c);
+color:white;
+transform:scale(1.07);
+box-shadow:0 15px 35px rgba(0,0,0,0.4);
+}
+
+.footer{
+margin-top:25px;
+font-size:13px;
+opacity:0.85;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bubble"></div>
+<div class="bubble"></div>
+
+<div class="container">
+
+<h2>✨ Recommended Price Result</h2>
+
+<div class="details">
+<p><strong>Product:</strong> {{ product }}</p>
+<p><strong>Original MRP:</strong> ₹ {{ mrp }}</p>
+</div>
+
+<div class="price">
+₹ {{ price }}
+</div>
+
+<a href="/" class="btn">⬅ Back to Calculator</a>
+
+<div class="footer">
+Lakmé AI Smart Pricing • Premium Cosmetic Intelligence
+</div>
+
+</div>
+
+</body>
+</html>
